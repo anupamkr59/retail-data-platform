@@ -38,13 +38,13 @@ retail-data-platform/
 │ └── load_transactions.py
 │
 ├── transformations/
-│ └── (planned)
+│ 
 │
 ├── orchestration/
-│ └── (planned)
+│ └── Readme.md
 │
 ├── powerbi/
-│ └── (planned)
+│ └── Readme.md
 │
 └── README.md
 
@@ -58,8 +58,8 @@ retail-data-platform/
 - Python
 - Pandas
 - VS Code
-- Git & GitHub (planned)
-- Power BI (planned)
+- Git & GitHub 
+- Power BI 
 
 ---
 
@@ -78,7 +78,7 @@ retail-data-platform/
 
 ---
 
-## Phase 2 – Data Ingestion (Completed)
+## Phase 2 – Data Ingestion 
 
 - Created GCP Project
 - Created BigQuery dataset: `raw`
@@ -91,25 +91,6 @@ retail-data-platform/
   - `raw.stores`
   - `raw.transactions`
 - Implemented `WRITE_TRUNCATE` for idempotent loads
-
----
-
-## Current Status
-
-✔ Raw data ingestion completed successfully  
-✔ All tables available in BigQuery  
-✔ Project ready for transformation layer  
-
----
-
-## Next Planned Phases
-
-- Phase 3: Data Transformations (BigQuery SQL)
-- Phase 4: Analytics Data Model
-- Phase 5: Orchestration (Airflow / Composer)
-- Phase 6: Data Quality Checks
-- Phase 7: Reporting with Power BI
-- Phase 8: Production Hardening & Documentation
 
 ---
 
@@ -145,6 +126,7 @@ python ingestion/load_transactions.py
 - Add partitioning and clustering
 - Implement orchestration
 - Add CI/CD
+
 ## Phase 3 – Business / Semantic Layer
 - Built business-focused aggregate tables
 - Designed KPIs for revenue, transactions, and performance
@@ -159,4 +141,37 @@ python ingestion/load_transactions.py
 ### Phase 5
 - Implemented date partitioning and clustering on fact table
 - Optimized BigQuery storage for BI query performance
+
+## Power BI – Reporting & Visualization
+
+The analytics layer is consumed using Microsoft Power BI to deliver
+business insights through interactive dashboards.
+
+Key highlights:
+- Star schema semantic model built on BigQuery analytics tables
+- Centralized DAX measures for KPIs
+- Interactive visuals including KPI cards, trend analysis, and store-level breakdowns
+- Date slicers and cross-filtering for exploratory analysis
+
+The Power BI layer demonstrates how curated warehouse data can be
+translated into decision-ready insights for business users.
+
+For detailed documentation, refer to:
+`powerbi/README.md`
+
+## Orchestration
+
+The project follows a script-based orchestration approach to manage
+end-to-end pipeline execution.
+
+- Ingestion, transformation, and data quality steps are executed in a
+  controlled sequence.
+- Dependencies between layers (raw → dimensions → fact → business)
+  are explicitly maintained.
+- The pipeline design is orchestration-ready and can be extended to
+  Apache Airflow / Cloud Composer.
+
+Detailed orchestration design and execution flow are documented in:
+`orchestration/README.md`
+
 
